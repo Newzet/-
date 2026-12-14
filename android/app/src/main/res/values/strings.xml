@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">مليون استغفار</string>
+    <string name="title_activity_main">مليون استغفار</string>
+    <string name="package_name">com.millionistighfar.app</string>
+    <string name="custom_url_scheme">com.millionistighfar.app</string>
+</resources>

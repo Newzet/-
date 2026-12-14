@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#0B3B2E"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#C69749" stroke-opacity="0.45" stroke-width="5"/>
+  <!-- Outer ring of 12 Tasbih beads symbolizing steady Istighfar -->
+  <g transform="translate(256 256)">
+    <circle cx="0" cy="0" r="176" stroke="#C69749" stroke-opacity="0.35" stroke-width="3" stroke-dasharray="6 12"/>
+    <circle cx="0" cy="-176" r="10" fill="#DFB872"/>
+    <circle cx="88" cy="-152" r="8" fill="#C69749"/>
+    <circle cx="152" cy="-88" r="8" fill="#C69749"/>
+    <circle cx="176" cy="0" r="10" fill="#DFB872"/>
+    <circle cx="152" cy="88" r="8" fill="#C69749"/>
+    <circle cx="88" cy="152" r="8" fill="#C69749"/>
+    <circle cx="0" cy="176" r="10" fill="#DFB872"/>
+    <circle cx="-88" cy="152" r="8" fill="#C69749"/>
+    <circle cx="-152" cy="88" r="8" fill="#C69749"/>
+    <circle cx="-176" cy="0" r="10" fill="#DFB872"/>
+    <circle cx="-152" cy="-88" r="8" fill="#C69749"/>
+    <circle cx="-88" cy="-152" r="8" fill="#C69749"/>
+    <!-- Inner 8-pointed medallion -->
+    <rect x="-108" y="-108" width="216" height="216" rx="22" stroke="#C69749" stroke-width="6" fill="#0F4D3D"/>
+    <rect x="-108" y="-108" width="216" height="216" rx="22" transform="rotate(45)" stroke="#C69749" stroke-width="6" fill="#0F4D3D" fill-opacity="0.88"/>
+    <circle cx="0" cy="0" r="84" fill="#092E24" stroke="#E5C17B" stroke-width="4"/>
+    <!-- Clear "1M" emblem representing مليون استغفار -->
+    <text
+      x="0"
+      y="14"
+      text-anchor="middle"
+      font-family="Arial, sans-serif"
+      font-weight="800"
+      font-size="68"
+      letter-spacing="-2"
+      fill="#F5E6B8"
+    >1M</text>
+    <!-- Crescent crown above 1M -->
+    <path d="M10 -58A16 16 0 1 0 10 -32A12 12 0 1 1 10 -58Z" fill="#DFB872"/>
+  </g>
+</svg>

@@ -1,0 +1,163 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User's Million Istighfar progress, preferences, and streak metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "preferredLang": {
+          "type": "string",
+          "enum": ["ar", "en", "fr", "ur", "tr", "id", "ms", "bn", "fa", "es", "de", "ru", "zh", "hi", "sw", "bs"],
+          "maxLength": 10
+        },
+        "totalIstighfar": {
+          "type": "integer"
+        },
+        "dailyGoal": {
+          "type": "integer"
+        },
+        "roundTarget": {
+          "type": "integer"
+        },
+        "currentStreak": {
+          "type": "integer"
+        },
+        "bestStreak": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "selectedDhikrId": {
+          "type": "string",
+          "maxLength": 50,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unlockedBadges": {
+          "type": "array"
+        },
+        "soundEnabled": {
+          "type": "boolean"
+        },
+        "hapticEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "preferredLang",
+        "totalIstighfar",
+        "dailyGoal",
+        "currentStreak",
+        "bestStreak",
+        "lastActiveDate",
+        "selectedDhikrId",
+        "unlockedBadges",
+        "soundEnabled",
+        "hapticEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyLog": {
+      "title": "DailyLog",
+      "description": "Daily recorded Istighfar count for statistical tracking and charts.",
+      "type": "object",
+      "properties": {
+        "dateKey": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "goalSnapshot": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["dateKey", "uid", "count", "goalSnapshot", "updatedAt"]
+    },
+    "ReminderSetting": {
+      "title": "ReminderSetting",
+      "description": "Custom scheduled reminder for Istighfar times.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "repeatType": {
+          "type": "string",
+          "enum": ["daily", "morning", "evening", "custom"],
+          "maxLength": 20
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "uid", "label", "time", "enabled", "repeatType", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user progress document for Million Istighfar auto-save."
+    },
+    "/users/{userId}/dailyLogs/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyLog" },
+      "description": "Daily Istighfar counts per user for daily and monthly analytics."
+    },
+    "/users/{userId}/reminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/ReminderSetting" },
+      "description": "Custom reminder schedules synced across devices."
+    }
+  }
+}

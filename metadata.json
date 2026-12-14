@@ -1,0 +1,8 @@
+{
+  "name": "المليون استغفار — Million Istighfar",
+  "description": "واجهة إسلامية روحانية خالية من الإعلانات لعدّ المليون استغفار مع مسبحة مدمجة، إحصائيات يومية وشهرية، تنبيهات مخصصة، مكافآت، وضع القراءة بدون إنترنت، ومزامنة سحابية.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
